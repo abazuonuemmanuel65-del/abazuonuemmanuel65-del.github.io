@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chinonso Abazuonu — Frontend Developer</title>
+  <link rel="stylesheet" href="nav.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <a href="#" class="brand">
+      <span class="brand-icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#121412" stroke-width="2.5" stroke-linecap="round">
+          <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
+        </svg>
+      </span>
+      <span class="brand-name">Chinonso Abazuonu.</span>
+    </a>
+
+    <!-- Desktop Links -->
+    <nav class="nav-links">
+      <a href="#work" class="nav-item active">Work <span class="active-dot"></span></a>
+      <a href="#about" class="nav-item">About</a>
+      <a href="#contact" class="nav-item">Contact</a>
+    </nav>
+
+    <!-- Actions & Mobile Toggle -->
+    <div class="nav-actions">
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+        <span class="icon-wrapper"></span>
+      </button>
+
+      <a href="#contact" class="cta-btn">
+        Let's talk
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
+        </svg>
+      </a>
+
+      <button id="menu-toggle" class="icon-btn mobile-only" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <nav id="mobile-menu" class="mobile-menu">
+      <a href="#work" class="mobile-link">Work</a>
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero-card">
+      <div class="hero-badge"><span class="pulse-dot"></span> Available for new projects</div>
+      <h1 class="hero-title">Crafting digital products with <span class="highlight">clarity</span> and purpose.</h1>
+      <p class="hero-subtitle">I’m a multidisciplinary product designer focused on building clean interfaces, scalable design systems, and thoughtful user experiences.</p>
+      <div class="hero-buttons">
+        <a href="#work" class="primary-hero-btn">View Selected Work</a>
+        <a href="#about" class="secondary-hero-btn">More About Me</a>
+      </div>
+    </section>
+
+    <!-- Selected Work Section -->
+    <section id="work" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Selected Work</h2>
+          <p class="section-subtitle">Click any project to inspect the full case study.</p>
+        </div>
+        <div class="filter-pills">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="fintech">Fintech</button>
+          <button class="filter-btn" data-filter="saas">SaaS</button>
+          <button class="filter-btn" data-filter="mobile">Mobile</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card" data-category="fintech" data-project="novapay">
+          <div class="project-preview preview-1">
+            <div class="mockup-box">
+              <span class="mockup-pill">$42,890.00</span>
+              <div class="mockup-bars"><span></span><span></span><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-meta"><span>Fintech • Web App</span><span>2026</span></div>
+            <h3 class="project-title">NovaPay Treasury Dashboard</h3>
+            <p class="project-desc">Redesigned multi-currency cash flow tracking and automated invoicing for modern startups.</p>
+            <button type="button" class="project-link">View Case Study ↗</button>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="saas" data-project="kinetix">
+          <div class="project-preview preview-2">
+            <div class="mockup-box">
+              <span class="mockup-pill">Design Tokens v2</span>
+              <div class="mockup-grid-dots"><span></span><span></span><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-meta"><span>SaaS • Design System</span><span>2025</span></div>
+            <h3 class="project-title">Kinetix UI Component Library</h3>
+            <p class="project-desc">Built a cross-platform token architecture and 80+ accessible components across web and iOS.</p>
+            <button type="button" class="project-link">View Case Study ↗</button>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="mobile" data-project="pulse">
+          <div class="project-preview preview-3">
+            <div class="mockup-box">
+              <span class="mockup-pill">Daily Recovery: 94%</span>
+              <div class="mockup-ring"></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-meta"><span>Mobile • Health & Wellness</span><span>2025</span></div>
+            <h3 class="project-title">Pulse Biometric Companion</h3>
+            <p class="project-desc">Simplified wearable sleep and recovery insights into actionable morning habits.</p>
+            <button type="button" class="project-link">View Case Study ↗</button>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="saas" data-project="relay">
+          <div class="project-preview preview-4">
+            <div class="mockup-box">
+              <span class="mockup-pill">AI Workflow Builder</span>
+              <div class="mockup-nodes"><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-meta"><span>SaaS • Productivity</span><span>2024</span></div>
+            <h3 class="project-title">Relay Visual Automation</h3>
+            <p class="project-desc">Designed a node-based canvas that cut customer onboarding setup time by 45%.</p>
+            <button type="button" class="project-link">View Case Study ↗</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-block">
+      <div class="about-grid">
+        <div class="about-card">
+          <div>
+            <span class="eyebrow">About Me</span>
+            <h2 class="section-title">Bridging thoughtful design with engineering reality.</h2>
+            <p class="about-text">With over 7 years of experience working alongside early-stage founders and product teams, I turn complex workflows into intuitive interfaces that ship faster without sacrificing craft.</p>
+          </div>
+          <div class="skills-list">
+            <span class="skill-pill">Product Strategy</span>
+            <span class="skill-pill">Design Systems</span>
+            <span class="skill-pill">Figma</span>
+            <span class="skill-pill">User Research</span>
+            <span class="skill-pill">HTML / CSS / JS</span>
+            <span class="skill-pill">Accessibility</span>
+          </div>
+        </div>
+
+        <div class="stats-column">
+          <div class="stat-box"><span class="stat-number">7+</span><span class="stat-label">Years Designing Digital Products</span></div>
+          <div class="stat-box"><span class="stat-number">40+</span><span class="stat-label">Products & Design Systems Shipped</span></div>
+          <div class="stat-box highlight-stat"><span class="stat-number">98%</span><span class="stat-label">Client & Stakeholder Satisfaction</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-block">
+      <div class="contact-card">
+        <div class="contact-info">    
+          <span class="eyebrow">Get in Touch</span>
+          <h2 class="contact-title">Have a project in mind? Let’s build it together.</h2>
+          <p class="contact-desc">Whether you need a product redesign, a scalable design system, or a 0-to-1 MVP, drop a message and I’ll reply within 24 hours.</p>
+          <a href="mailto:hello@chinonsoabazuonu.design" class="contact-email">hello@chinonsoabazuonu.design ↗</a>
+          <div class="social-links">
+            <a href="#" class="social-pill">Dribbble</a>
+            <a href="#" class="social-pill">LinkedIn</a>
+            <a href="#" class="social-pill">X / Twitter</a>
+          </div>
+        </div>
+
+        <form id="contact-form" class="contact-form">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Jane Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="jane@company.com" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Project Details</label>
+            <textarea id="message" rows="3" placeholder="Tell me about your timeline and goals..." required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send Message</button>
+          <p id="form-feedback" class="form-feedback"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Chinonso Abazuonu. All rights reserved.</span>
+    <span>Designed & built with clarity.</span>
+  </footer>
+  <script src="nav.js"></script>
+</body>
+</html>
