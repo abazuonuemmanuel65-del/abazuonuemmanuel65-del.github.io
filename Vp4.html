@@ -48,15 +48,28 @@
   <!-- ══════════════════ HEADER ══════════════════ -->
   <header class="site-header" id="site-header">
     <div class="nav-shell">
-      <a href="#top" class="brand" aria-label="ViewPort — back to top">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
-          </svg>
-        </span>
-        <span class="brand-text">ViewPort<small>frontend lab</small></span>
-      </a>
+      <a href="#top" class="viewport-logo" aria-label="ViewPort Home">
+  <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org">
+    <defs>
+      <linearGradient id="vp-grad" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#38BDF8"/>
+        <stop offset="100%" stop-color="#6366F1"/>
+      </linearGradient>
+    </defs>
+    <!-- Viewport Corner Crop Brackets -->
+    <path class="vp-bracket vp-tl" d="M15 6H9C7.34315 6 6 7.34315 6 9V15" stroke="url(#vp-grad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="vp-bracket vp-tr" d="M33 6H39C40.6569 6 42 7.34315 42 9V15" stroke="url(#vp-grad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="vp-bracket vp-bl" d="M15 42H9C7.34315 42 6 40.6569 6 39V33" stroke="url(#vp-grad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="vp-bracket vp-br" d="M33 42H39C40.6569 42 42 40.6569 42 39V33" stroke="url(#vp-grad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Geometric "V" Code Angle -->
+    <path class="vp-v" d="M15.5 16.5L24 33.5L32.5 16.5" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Live Sandbox Pulse Dot -->
+    <circle class="vp-dot" cx="24" cy="15" r="2.75" fill="#38BDF8"/>
+  </svg>
+  <span style="font-family: system-ui, -apple-system, sans-serif; font-weight: 800; font-size: 1.35rem; letter-spacing: -0.03em;">
+    View<span style="color: #38BDF8;">Port</span>
+  </span>
+</a>
 
       <nav class="primary-nav" aria-label="Primary">
         <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>

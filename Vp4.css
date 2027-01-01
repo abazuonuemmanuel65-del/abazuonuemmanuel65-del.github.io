@@ -417,6 +417,48 @@ ul, ol { padding: 0; }
   line-height: 1.02;
   letter-spacing: -0.025em;
 }
+/* ── ViewPort Logo ───────────────────────────────────────────────────── */
+.viewport-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+.viewport-logo svg {
+  overflow: visible;
+}
+.vp-bracket,
+.vp-v,
+.vp-dot {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vp-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* Corner brackets expand outward on hover */
+.viewport-logo:hover .vp-tl {
+  transform: translate(-3.5px, -3.5px);
+}
+.viewport-logo:hover .vp-tr {
+  transform: translate(3.5px, -3.5px);
+}
+.viewport-logo:hover .vp-bl {
+  transform: translate(-3.5px, 3.5px);
+}
+.viewport-logo:hover .vp-br {
+  transform: translate(3.5px, 3.5px);
+}
+/* Subtle lift & pulse on the center V and dot */
+.viewport-logo:hover .vp-v {
+  transform: translateY(1px);
+}
+.viewport-logo:hover .vp-dot {
+  transform: scale(1.35);
+}
+
+/* ── End ViewPort Logo ──────────────────────────────────────────────── */
 .brand-text small {
   margin-top: 4px;
   font-family: var(--font-mono);
