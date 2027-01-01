@@ -714,7 +714,6 @@
 
   /* ── Cursor-tracked light wash + gentle 3D tilt ─────────────────────── */
   function bindWashCard(card) {
-    if (!card || card.dataset.washBound === '1') return;
     card.dataset.washBound = '1';
 
     const tilt = card.classList.contains('project-card') && !reduceMotion;
