@@ -3,200 +3,551 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chinonso Abazuonu — Frontend Dev Engineer</title>
+  <title>Chinonso Abazuonu — Frontend Engineer</title>
+  <meta name="description" content="Chinonso Abazuonu is a frontend engineer from Anambra State, Nigeria, building secure, high-craft web experiences for cybersecurity and modern web platforms. Explore ValkyrOne, Kovara and the ViewPort frontend lab.">
+  <meta name="author" content="Chinonso Abazuonu">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#101211">
+  <meta property="og:title" content="Chinonso Abazuonu — Frontend Engineer">
+  <meta property="og:description" content="Secure, high-craft web experiences for cybersecurity and modern web platforms. Case studies from ValkyrOne, Kovara and the ViewPort lab.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abazuonuemmanuel65-del.github.io/Pf.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23c8f332'/%3E%3Cpath d='M16 6v20M6 16h20M9 9l14 14M23 9L9 23' stroke='%23111312' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Apply saved theme before first paint to avoid a flash -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('theme');
+        if (!saved) {
+          saved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        if (saved === 'light') root.classList.add('light-mode');
+      } catch (e) {}
+    })();
+  </script>
+
   <link rel="stylesheet" href="Pf.css">
 </head>
 <body>
 
-  <header class="navbar">
-    <a href="#" class="brand">
-      <span class="brand-icon">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#121412" stroke-width="2.5" stroke-linecap="round">
-          <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
-        </svg>
-      </span>
-      <span class="brand-name">Chinonso Abazuonu.</span>
-    </a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 
-    <nav class="nav-links">
-      <a href="#work" class="nav-item active">Work <span class="active-dot"></span></a>
-      <a href="#about" class="nav-item">About</a>
-      <a href="#contact" class="nav-item">Contact</a>
-    </nav>
-
-    <div class="nav-actions">
-      <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
-        <span class="icon-wrapper"></span>
-      </button>
-
-      <a href="#contact" class="cta-btn">
-        Let's talk
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="7" y1="17" x2="17" y2="7"></line>
-          <polyline points="7 7 17 7 17 17"></polyline>
-        </svg>
+  <!-- ══════════════════ NAVBAR ══════════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="#top" class="brand" aria-label="Chinonso Abazuonu — back to top">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111312" stroke-width="2.6" stroke-linecap="round">
+            <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
+          </svg>
+        </span>
+        <span class="brand-name">Chinonso Abazuonu<span class="brand-dot">.</span></span>
       </a>
 
-      <button id="menu-toggle" class="icon-btn mobile-only" aria-label="Open menu" aria-expanded="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="3" y1="7" x2="21" y2="7"></line>
-          <line x1="3" y1="17" x2="21" y2="17"></line>
-        </svg>
-      </button>
-    </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#work" class="nav-item" data-nav="work">Work <span class="nav-dot" aria-hidden="true"></span></a>
+        <a href="#lab" class="nav-item" data-nav="lab">Lab <span class="nav-dot" aria-hidden="true"></span></a>
+        <a href="#about" class="nav-item" data-nav="about">About <span class="nav-dot" aria-hidden="true"></span></a>
+        <a href="#contact" class="nav-item" data-nav="contact">Contact <span class="nav-dot" aria-hidden="true"></span></a>
+      </nav>
 
-    <nav id="mobile-menu" class="mobile-menu">
-      <a href="#work" class="mobile-link">Work</a>
-      <a href="#about" class="mobile-link">About</a>
-      <a href="#contact" class="mobile-link">Contact</a>
-    </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to light mode" title="Toggle theme">
+          <span class="icon-wrapper" aria-hidden="true"></span>
+        </button>
+
+        <a href="#contact" class="cta-btn">
+          Let's talk
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+
+        <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+          <svg class="menu-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="5" y1="5" x2="19" y2="19"></line>
+            <line x1="19" y1="5" x2="5" y2="19"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile">
+        <a href="#work" class="mobile-link" data-nav="work"><span class="mono">01</span> Work</a>
+        <a href="#lab" class="mobile-link" data-nav="lab"><span class="mono">02</span> ViewPort Lab</a>
+        <a href="#about" class="mobile-link" data-nav="about"><span class="mono">03</span> About</a>
+        <a href="#contact" class="mobile-link" data-nav="contact"><span class="mono">04</span> Contact</a>
+        <a href="#contact" class="mobile-cta">Start a conversation ↗</a>
+      </nav>
+    </div>
   </header>
 
-  <main class="container">
-    <!-- Hero -->
-    <section class="hero-card">
-      <div class="hero-badge"><span class="pulse-dot"></span> Open to Frontend Engineering Roles & Projects</div>
-      <h1 class="hero-title">Building secure, high-craft web experiences with <span class="highlight">precision</span>.</h1>
-      <p class="hero-subtitle">Hi, I’m Chinonso Abazuonu — a 21-year-old frontend developer engineer from Anambra State, Nigeria, crafting resilient interfaces for cybersecurity and modern web platforms.</p>
-      <div class="hero-buttons">
-        <a href="#work" class="primary-hero-btn">View Selected Work</a>
-        <a href="#about" class="secondary-hero-btn">More About Me</a>
+  <main id="main" class="container">
+
+    <!-- ══════════════════ HERO ══════════════════ -->
+    <section id="top" class="hero-card spotlight reveal" style="--spot-rgb: 200 243 50" aria-labelledby="hero-title">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Open to frontend engineering roles &amp; projects
+        </div>
+
+        <h1 id="hero-title" class="hero-title">
+          Building secure, high-craft web experiences with <span class="highlight">precision</span>.
+        </h1>
+
+        <p class="hero-subtitle">
+          Hi, I'm <strong>Chinonso Abazuonu</strong> — a 21-year-old frontend engineer from Anambra State, Nigeria,
+          crafting resilient interfaces for cybersecurity and modern web platforms.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#work" class="btn btn-primary">View selected work
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+          <a href="#lab" class="btn btn-ghost">Explore ViewPort
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+
+        <dl class="hero-facts">
+          <div><dt class="mono">Based in</dt><dd>Anambra, Nigeria <span class="hero-fact-muted">· WAT <span class="js-clock" data-clock>--:--</span></span></dd></div>
+          <div><dt class="mono">Focus</dt><dd>Security-first product UI</dd></div>
+          <div><dt class="mono">Currently</dt><dd><a href="#lab" class="inline-link">Building in ViewPort <span aria-hidden="true">↗</span></a></dd></div>
+        </dl>
+      </div>
+
+      <!-- ─────────────────────────────────────────────────────────────
+           📸 PHOTO SPACE
+           Drop your photo into  assets/images/  named  portrait.jpg
+           (also accepts portrait.jpeg, portrait.png or portrait.webp).
+           It loads automatically — the styled placeholder below simply
+           disappears once a photo is found. No code changes needed.
+           ───────────────────────────────────────────────────────────── -->
+      <div class="hero-visual">
+        <figure class="portrait-card spotlight" id="portrait" style="--spot-rgb: 200 243 50">
+          <span class="hud-corner hud-tl" aria-hidden="true"></span>
+          <span class="hud-corner hud-tr" aria-hidden="true"></span>
+          <span class="hud-corner hud-bl" aria-hidden="true"></span>
+          <span class="hud-corner hud-br" aria-hidden="true"></span>
+
+          <div class="portrait-frame">
+            <img id="portrait-img" class="portrait-img" alt="Portrait of Chinonso Abazuonu"
+                 data-srcs="assets/images/portrait.jpg,assets/images/portrait.jpeg,assets/images/portrait.png,assets/images/portrait.webp"
+                 decoding="async" hidden>
+            <div class="portrait-placeholder" id="portrait-placeholder">
+              <div class="portrait-monogram" aria-hidden="true">CA</div>
+              <p class="portrait-status mono">Portrait coming soon</p>
+              <p class="portrait-hint">Photo space reserved — check back shortly.</p>
+              <span class="portrait-path mono" aria-hidden="true">assets/images/portrait.jpg</span>
+              <span class="portrait-scan" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="portrait-chip portrait-chip-top">
+            <span class="pulse-dot" aria-hidden="true"></span> Available for work
+          </div>
+          <div class="portrait-chip portrait-chip-bottom">
+            <span class="chip-mono mono">CHINONSO A.</span>
+            <span class="chip-role">Frontend Engineer</span>
+          </div>
+        </figure>
       </div>
     </section>
 
-    <!-- Selected Work -->
-    <section id="work" class="section-block">
-      <div class="section-header">
+    <!-- ══════════════════ SELECTED WORK ══════════════════ -->
+    <section id="work" class="section-block" aria-labelledby="work-title">
+      <div class="section-header reveal">
         <div>
-          <h2 class="section-title">Selected Work</h2>
-          <p class="section-subtitle">Click any project to inspect the architecture and case study.</p>
+          <span class="eyebrow mono">01 — Selected Work</span>
+          <h2 id="work-title" class="section-title">Products built for real-world security.</h2>
+          <p class="section-subtitle">Two flagship builds, taken from first screen to shipped demo. Open any card for the full case study.</p>
         </div>
-        <div class="filter-pills">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="enterprise">Enterprise</button>
-          <button class="filter-btn" data-filter="consumer">Consumer</button>
+        <div class="filter-wrap">
+          <div id="project-filters" class="filter-pills" role="group" aria-label="Filter projects by category"></div>
+          <span id="filter-status" class="sr-only" role="status" aria-live="polite"></span>
         </div>
       </div>
 
-      <div class="projects-grid">
-        <article class="project-card" data-category="enterprise" data-project="valkyrone">
-          <div class="project-preview preview-1">
-            <div class="mockup-box">
-              <span class="mockup-pill">Threat Telemetry • Live</span>
-              <div class="mockup-bars"><span></span><span></span><span></span><span></span></div>
+      <!-- Project cards, filter pills and case studies are generated from the
+           PROJECTS array in Pf.js — add one object there to publish a new project. -->
+      <div id="projects-grid" class="projects-grid"></div>
+
+      <noscript>
+        <div class="noscript-note">
+          <p>JavaScript is required for the interactive case studies. You can still visit the live projects directly:</p>
+          <ul>
+            <li><a href="https://abazuonuemmanuel65-del.github.io/ValkyrOne/">ValkyrOne — live demo</a> · <a href="https://github.com/abazuonuemmanuel65-del/ValkyrOne">GitHub</a></li>
+            <li><a href="https://abazuonuemmanuel65-del.github.io/Kovara/">Kovara — live demo</a> · <a href="https://github.com/abazuonuemmanuel65-del/Kovara">GitHub</a></li>
+          </ul>
+        </div>
+      </noscript>
+
+      <p class="work-footnote reveal">
+        More experiments live in <a href="Vp4.html" class="inline-link" target="_blank" rel="noopener noreferrer">ViewPort <span aria-hidden="true">↗</span></a>
+        and on <a href="https://github.com/abazuonuemmanuel65-del" class="inline-link" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>.
+      </p>
+    </section>
+
+    <!-- ══════════════════ VIEWPORT LAB ══════════════════ -->
+    <section id="lab" class="section-block" aria-labelledby="lab-title">
+      <article class="lab-card spotlight reveal" style="--spot-rgb: 56 189 248">
+        <div class="lab-copy">
+          <div class="lab-eyebrow-row">
+            <span class="eyebrow eyebrow-sky mono">02 — Frontend Lab</span>
+            <span class="lab-live mono"><span class="pulse-dot sky" aria-hidden="true"></span> Live &amp; shipping</span>
+          </div>
+
+          <h2 id="lab-title" class="section-title lab-title">ViewPort is my frontend lab.</h2>
+          <p class="lab-desc">
+            ViewPort is where I take ideas apart. It's my running workshop for React experiments, UI primitives
+            and component architecture — the testing ground for patterns that later make their way into production
+            products like ValkyrOne and Kovara.
+          </p>
+
+          <ul class="lab-experiments" aria-label="Experiments inside ViewPort">
+            <li>
+              <span class="lab-exp-index mono">01</span>
+              <div><strong>PulseBoard UI</strong><span>Modular React analytics dashboard with live state filtering and keyboard shortcuts.</span></div>
+              <span class="lab-exp-tag mono">React</span>
+            </li>
+            <li>
+              <span class="lab-exp-index mono">02</span>
+              <div><strong>FrameKit Primitives</strong><span>Accessible headless modals, command palettes and drawers with focus trapping.</span></div>
+              <span class="lab-exp-tag mono">A11y</span>
+            </li>
+            <li>
+              <span class="lab-exp-index mono">03</span>
+              <div><strong>GridLab Playground</strong><span>Visual CSS Grid &amp; Flexbox inspector that exports clean Tailwind utilities.</span></div>
+              <span class="lab-exp-tag mono">DevTool</span>
+            </li>
+          </ul>
+
+          <div class="lab-actions">
+            <a href="Vp4.html" class="btn btn-sky" target="_blank" rel="noopener noreferrer">
+              Enter ViewPort
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a href="https://github.com/abazuonuemmanuel65-del/abazuonuemmanuel65-del.github.io" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+          </div>
+        </div>
+
+        <div class="lab-visual" aria-hidden="true">
+          <div class="lab-telemetry-top mono">
+            <span class="telemetry-dot"></span> VIEWPORT // FRONTEND LAB
+          </div>
+          <div class="lab-frame hud-frame">
+            <span class="hud-corner hud-tl sky"></span>
+            <span class="hud-corner hud-tr sky"></span>
+            <span class="hud-corner hud-bl sky"></span>
+            <span class="hud-corner hud-br sky"></span>
+
+            <div class="lab-browser-bar">
+              <span class="browser-dots"><i></i><i></i><i></i></span>
+              <span class="browser-url mono">viewport / Vp4.html</span>
+            </div>
+            <img class="lab-shot" src="assets/images/projects/viewport.jpg" width="1280" height="800"
+                 alt="Screenshot of the ViewPort frontend lab homepage" loading="lazy" decoding="async">
+
+            <div class="lab-telemetry-bottom mono">
+              <span>◎ <span id="viewport-readout">1440 × 900px</span></span>
+              <span class="telemetry-sep">/</span>
+              <span>ACES · ViewPort</span>
             </div>
           </div>
-          <div class="project-info">
-            <div class="project-meta"><span>Enterprise • Cyber Security</span><span>2026</span></div>
-            <h3 class="project-title">ValkyrOne</h3>
-            <p class="project-desc">An enterprise-based cybersecurity platform engineered for real-time threat detection, SOC monitoring, and automated incident response.</p>
-            <button type="button" class="project-link">View Case Study ↗</button>
-          </div>
-        </article>
+          <div class="lab-chip lab-chip-a mono">react · ui systems · accessibility</div>
+          <div class="lab-chip lab-chip-b mono">experiment → ship</div>
+        </div>
+      </article>
+    </section>
 
-        <article class="project-card" data-category="consumer" data-project="kovara">
-          <div class="project-preview preview-2">
-            <div class="mockup-box">
-              <span class="mockup-pill">Identity Shield: Active</span>
-              <div class="mockup-shield-row">
-                <div class="shield-badge">✓</div>
-                <div class="shield-lines"><span></span><span></span></div>
+    <!-- ══════════════════ ABOUT ══════════════════ -->
+    <section id="about" class="section-block" aria-labelledby="about-title">
+      <div class="about-grid">
+        <div class="about-card spotlight reveal" style="--spot-rgb: 200 243 50">
+          <div>
+            <span class="eyebrow mono">03 — About Me</span>
+            <h2 id="about-title" class="section-title">Frontend engineering built for speed, clarity, and trust.</h2>
+            <p class="about-text">
+              I'm Chinonso Abazuonu, a 21-year-old frontend engineer from Anambra State, Nigeria. I specialize in
+              translating complex security data and product workflows into fast, intuitive, and accessible web applications.
+            </p>
+            <p class="about-text">
+              My work sits where security products meet real people — from the enterprise SOC command center in
+              <strong>ValkyrOne</strong> to the personal cyber-command center in <strong>Kovara</strong>. When I'm not shipping
+              product UI, I'm running experiments inside <a href="Vp4.html" class="inline-link" target="_blank" rel="noopener noreferrer">ViewPort<span aria-hidden="true"> ↗</span></a>,
+              my frontend lab for component architecture and interface craft.
+            </p>
+          </div>
+
+          <ul class="focus-list" aria-label="What I focus on">
+            <li>
+              <span class="focus-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.3c0 4.7 3.1 8.2 7.5 9.7 4.4-1.5 7.5-5 7.5-9.7V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <div><strong>Security interfaces</strong><span>Dashboards, alerts and telemetry that stay calm under pressure.</span></div>
+            </li>
+            <li>
+              <span class="focus-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>
+              </span>
+              <div><strong>Design systems</strong><span>Reusable tokens, components and patterns that scale with the product.</span></div>
+            </li>
+            <li>
+              <span class="focus-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+              </span>
+              <div><strong>Accessible product UI</strong><span>Keyboard-first, responsive and fast by default — for every user.</span></div>
+            </li>
+          </ul>
+
+          <div class="skills-block">
+            <div class="skill-group">
+              <span class="skill-label mono">Core</span>
+              <div class="skills-list">
+                <span class="skill-pill">HTML5 &amp; CSS3</span>
+                <span class="skill-pill">JavaScript (ES6+)</span>
+                <span class="skill-pill">TypeScript</span>
               </div>
             </div>
-          </div>
-          <div class="project-info">
-            <div class="project-meta"><span>Consumer • Cyber Security</span><span>2025</span></div>
-            <h3 class="project-title">Kovara</h3>
-            <p class="project-desc">A consumer-based cybersecurity platform empowering everyday users with breach alerts, password health tracking, and personal privacy protection.</p>
-            <button type="button" class="project-link">View Case Study ↗</button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section id="about" class="section-block">
-      <div class="about-grid">
-        <div class="about-card">
-          <div>
-            <span class="eyebrow">About Me</span>
-            <h2 class="section-title">Frontend engineering built for speed, clarity, and trust.</h2>
-            <p class="about-text">I’m Chinonso Abazuonu, a 21-year-old frontend developer engineer from Anambra State, Nigeria. I specialize in translating complex security data and product workflows into fast, intuitive, and accessible web applications.</p>
-          </div>
-          <div class="skills-list">
-            <span class="skill-pill">HTML5 & CSS3</span>
-            <span class="skill-pill">JavaScript (ES6+)</span>
-            <span class="skill-pill">TypeScript</span>
-            <span class="skill-pill">React / Next.js</span>
-            <span class="skill-pill">UI Architecture</span>
-            <span class="skill-pill">Web Security</span>
+            <div class="skill-group">
+              <span class="skill-label mono">Frameworks</span>
+              <div class="skills-list">
+                <span class="skill-pill">React / Next.js</span>
+                <span class="skill-pill">Tailwind CSS</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <span class="skill-label mono">Craft</span>
+              <div class="skills-list">
+                <span class="skill-pill">UI Architecture</span>
+                <span class="skill-pill">Accessibility</span>
+                <span class="skill-pill">Web Security</span>
+                <span class="skill-pill">Performance</span>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="stats-column">
-          <div class="stat-box"><span class="stat-number">Anambra, NG</span><span class="stat-label">Based in Nigeria • Working Globally</span></div>
-          <div class="stat-box"><span class="stat-number">CyberSec UI</span><span class="stat-label">Enterprise & Consumer Security Focus</span></div>
-          <div class="stat-box highlight-stat"><span class="stat-number">100%</span><span class="stat-label">Commitment to Clean, Responsive Code</span></div>
+          <div class="stat-box spotlight reveal" style="--spot-rgb: 200 243 50; --reveal-delay: 80ms">
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.3c0 4.7 3.1 8.2 7.5 9.7 4.4-1.5 7.5-5 7.5-9.7V6L12 3Z"/></svg>
+            </span>
+            <span class="stat-number" data-count="2" data-suffix="+">2+</span>
+            <span class="stat-label">Flagship security products shipped — ValkyrOne and Kovara.</span>
+          </div>
+          <div class="stat-box spotlight reveal" style="--spot-rgb: 56 189 248; --reveal-delay: 160ms">
+            <span class="stat-icon sky" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6 2 12l6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>
+            </span>
+            <span class="stat-number" data-count="3" data-suffix="">3</span>
+            <span class="stat-label">Live experiments running inside the ViewPort frontend lab.</span>
+          </div>
+          <div class="stat-box highlight-stat spotlight reveal" style="--spot-rgb: 200 243 50; --reveal-delay: 240ms">
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4L19 6.8"/></svg>
+            </span>
+            <span class="stat-number" data-count="100" data-suffix="%">100%</span>
+            <span class="stat-label">Commitment to clean, responsive and accessible code.</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="section-block">
-      <div class="contact-card">
+    <!-- ══════════════════ CONTACT ══════════════════ -->
+    <section id="contact" class="section-block" aria-labelledby="contact-title">
+      <div class="contact-card spotlight reveal" style="--spot-rgb: 200 243 50">
         <div class="contact-info">
-          <span class="eyebrow">Get in Touch</span>
-          <h2 class="contact-title">Have a project or role in mind? Let’s connect.</h2>
-          <p class="contact-desc">Whether you’re building a security product, scaling a web platform, or looking for a dedicated frontend engineer, feel free to reach out.</p>
-          <a href="mailto:chinonso@abazuonu.dev" class="contact-email">chinonso@abazuonu.dev ↗</a>
+          <span class="eyebrow mono">04 — Get in Touch</span>
+          <h2 id="contact-title" class="contact-title">Have a project or role in mind? Let's connect.</h2>
+          <p class="contact-desc">
+            Whether you're building a security product, scaling a web platform, or looking for a frontend engineer
+            who cares about the details, my inbox is open.
+          </p>
+
+          <div class="contact-email-row">
+            <div>
+              <span class="contact-label mono">Email</span>
+              <a href="mailto:chinonso@abazuonu.dev" class="contact-email" id="contact-email">chinonso@abazuonu.dev <span aria-hidden="true">↗</span></a>
+            </div>
+            <button type="button" class="copy-btn" id="copy-email" data-copy="chinonso@abazuonu.dev" aria-label="Copy email address to clipboard">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+
+          <div class="contact-facts">
+            <span class="contact-fact"><span class="pulse-dot" aria-hidden="true"></span> Replies within 24–48 hours</span>
+            <span class="contact-fact mono">ANAMBRA, NG · <span class="js-clock" data-clock>--:--</span> WAT</span>
+            <span class="contact-fact">Open to remote &amp; on-site roles</span>
+          </div>
+
           <div class="social-links">
-            <a href="#" class="social-pill">GitHub</a>
-            <a href="#" class="social-pill">LinkedIn</a>
-            <a href="#" class="social-pill">X / Twitter</a>
+            <a href="https://github.com/abazuonuemmanuel65-del" class="social-pill" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+              GitHub
+            </a>
+            <a href="Vp4.html" class="social-pill" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg>
+              ViewPort Lab
+            </a>
+            <a href="https://abazuonuemmanuel65-del.github.io/Kovara/" class="social-pill" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.3c0 4.7 3.1 8.2 7.5 9.7 4.4-1.5 7.5-5 7.5-9.7V6L12 3Z"/></svg>
+              Kovara Live
+            </a>
           </div>
         </div>
 
-        <form id="contact-form" class="contact-form">
-          <div class="form-group">
-            <label for="name">Your Name</label>
-            <input type="text" id="name" placeholder="Jane Doe" required>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-head">
+            <div>
+              <h3 class="form-title">Send a message</h3>
+              <p class="form-sub">This opens your email app with everything pre-filled.</p>
+            </div>
+            <span class="form-tag mono">~ 1 min</span>
           </div>
-          <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" placeholder="jane@company.com" required>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" placeholder="Jane Doe" autocomplete="name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" placeholder="jane@company.com" autocomplete="email" required>
+            </div>
           </div>
+
           <div class="form-group">
-            <label for="message">Project Details</label>
-            <textarea id="message" rows="3" placeholder="Tell me about your project or team..." required></textarea>
+            <label for="message">Project details</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell me about your project, role or team..." required></textarea>
           </div>
-          <button type="submit" class="submit-btn">Send Message</button>
-          <p id="form-feedback" class="form-feedback"></p>
+
+          <div class="form-foot">
+            <button type="submit" class="submit-btn">
+              Send message
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </button>
+            <span class="form-note">No data is stored on this site.</span>
+          </div>
+          <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
 
+  <!-- ══════════════════ FOOTER ══════════════════ -->
   <footer class="footer">
-    <span>© 2026 Chinonso Abazuonu. All rights reserved.</span>
-    <span>Anambra State, Nigeria.</span>
+    <div class="footer-inner">
+      <div class="footer-brand-col">
+        <a href="#top" class="brand" aria-label="Back to top">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111312" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+          </span>
+          <span class="brand-name">Chinonso Abazuonu<span class="brand-dot">.</span></span>
+        </a>
+        <p>Frontend engineer crafting secure, high-craft web experiences from Anambra, Nigeria.</p>
+      </div>
+
+      <div class="footer-col">
+        <span class="footer-heading mono">Explore</span>
+        <a href="#work">Selected Work</a>
+        <a href="#lab">ViewPort Lab</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <span class="footer-heading mono">Elsewhere</span>
+        <a href="https://github.com/abazuonuemmanuel65-del" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="Vp4.html" target="_blank" rel="noopener noreferrer">ViewPort <span aria-hidden="true">↗</span></a>
+        <a href="https://abazuonuemmanuel65-del.github.io/Kovara/" target="_blank" rel="noopener noreferrer">Kovara Live <span aria-hidden="true">↗</span></a>
+        <a href="mailto:chinonso@abazuonu.dev">Email <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Chinonso Abazuonu. All rights reserved.</span>
+      <span>Hand-built with vanilla HTML, CSS &amp; JavaScript.</span>
+    </div>
   </footer>
 
-  <!-- Case Study Modal -->
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <!-- ══════════════════ CASE STUDY MODAL ══════════════════ -->
   <div id="case-modal" class="modal-backdrop" aria-hidden="true">
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-header">
-        <span id="modal-tag" class="eyebrow">Category</span>
-        <button id="modal-close" class="icon-btn" aria-label="Close modal">✕</button>
+    <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <div class="modal-topbar">
+        <span id="modal-tag" class="modal-tag mono">Case Study</span>
+        <button id="modal-close" class="icon-btn modal-close" type="button" aria-label="Close case study">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+        </button>
       </div>
-      <h3 id="modal-title" class="modal-title">Project Title</h3>
-      <p id="modal-summary" class="modal-text"></p>
-      <div class="modal-details">
-        <div class="modal-box"><h4>Engineering Challenge</h4><p id="modal-challenge"></p></div>
-        <div class="modal-box"><h4>Key Outcome</h4><p id="modal-impact" class="impact-text"></p></div>
+
+      <div class="modal-scroll" id="modal-scroll">
+        <div id="modal-preview" class="modal-preview" aria-hidden="true"></div>
+
+        <div class="modal-content">
+          <h3 id="modal-title" class="modal-title">Project Title</h3>
+          <p id="modal-summary" class="modal-text"></p>
+
+          <div id="modal-actions" class="modal-actions"></div>
+
+          <dl id="modal-meta" class="modal-meta"></dl>
+
+          <div class="modal-details">
+            <div class="modal-box">
+              <h4 class="mono">Engineering Challenge</h4>
+              <p id="modal-challenge"></p>
+            </div>
+            <div class="modal-box modal-box-impact">
+              <h4 class="mono">Key Outcome</h4>
+              <p id="modal-impact" class="impact-text"></p>
+            </div>
+          </div>
+
+          <div class="modal-approach">
+            <h4 class="mono">How it was built</h4>
+            <ul id="modal-approach-list"></ul>
+          </div>
+
+          <div id="modal-highlights" class="modal-highlights"></div>
+        </div>
       </div>
-      <a href="#contact" id="modal-cta" class="primary-hero-btn">Discuss a Similar Project</a>
+
+      <div class="modal-footer">
+        <button id="modal-prev" class="modal-nav-btn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          Prev
+        </button>
+        <span id="modal-position" class="modal-position mono">1 / 2</span>
+        <button id="modal-next" class="modal-nav-btn" type="button">
+          Next
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
     </div>
   </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="Pf.js"></script>
 </body>
