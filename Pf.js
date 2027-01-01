@@ -120,6 +120,27 @@
     }
   ];
 
+  /* ── ViewPort lab integration ───────────────────────────────────────── */
+  // When projects-data.js has loaded, merge graduated (shipped ≥7 days) projects
+  // into this page's PROJECTS array so they appear in the portfolio grid.
+  // Graduated projects keep their default shipped repo link unless links.repo is set.
+  if (window.VIEWPORT) {
+    const graduated = window.VIEWPORT.getGraduatedProjects();
+    if (graduated.length) {
+      graduated.forEach(p => {
+        // Use default repo URL if the project doesn't have its own links.repo
+        if (!p.links || !p.links.repo) p.links = { repo: window.VIEWPORT.CONFIG.repoUrl };
+        // Mark as shipped so the modal shows the repo link
+        if (p.status !== 'shipped') p.status = 'shipped';
+        if (p.shippedAt === null) p.shippedAt = new Date().toISOString();
+      });
+      // Re-render the project grid so graduated entries appear
+      if (typeof renderProjects === 'function') {
+        renderProjects();
+      }
+    }
+  }
+
   /* ── Tiny helpers ───────────────────────────────────────────────────── */
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));

@@ -1,354 +1,624 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Viewport — Frontend Engineering by Aces</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>ViewPort — Frontend Lab &amp; Digital Workspace | Chinonso Abazuonu</title>
+  <meta name="description" content="ViewPort is the frontend lab of Chinonso Abazuonu (Aces): ten real product builds in development — from MamaPut and NovaPay to Sol and Vespera Hotels &amp; Resorts — with a public shipping pipeline." />
+  <meta name="author" content="Chinonso Abazuonu" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#070a0f" />
+  <meta property="og:title" content="ViewPort — Frontend Lab &amp; Digital Workspace" />
+  <meta property="og:description" content="Rough ideas earn their ship date here. Explore ten product builds in development from the frontend lab of Chinonso Abazuonu." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://abazuonuemmanuel65-del.github.io/Vp4.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070a0f'/%3E%3Cpath d='M9 13V9h4M23 13V9h-4M9 19v4h4M23 19v4h-4' fill='none' stroke='%234cc9ff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%234cc9ff'/%3E%3C/svg%3E" />
+
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            accent: '#38bdf8',
-          }
-        }
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('viewport-theme');
+        root.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+      } catch (e) {
+        root.setAttribute('data-theme', 'dark');
       }
-    };
+    })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <meta name="description" content="Viewport: React projects and UI experiments by Aces.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%2338bdf8'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="Vp4.css" />
-  <style>
-    section[id]{scroll-margin-top:6rem}
-    a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
-    #demo{container-type:inline-size;margin:auto;max-width:100%}
-    #demo .tiles{display:grid;gap:.5rem}
-    @container (min-width:300px){#demo .tiles{grid-template-columns:repeat(3,1fr)}}
-  </style>
 </head>
-<body class="bg-zinc-50 text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100 antialiased transition-colors duration-300 selection:bg-sky-500/30 selection:text-sky-500">
+<body>
 
-  <!-- Floating Glass Navbar -->
-  <header class="sticky top-4 z-50 px-4 sm:px-6">
-    <div class="mx-auto max-w-5xl rounded-2xl border border-zinc-200/80 dark:border-zinc-800/90 bg-white/85 dark:bg-[#121215]/85 px-4 sm:px-6 py-3 shadow-lg shadow-zinc-900/5 dark:shadow-black/40 backdrop-blur-xl transition-colors">
-      <div class="flex items-center justify-between">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 
-        <!-- Brand -->
-        <a href="#" class="group flex items-center gap-2.5 font-mono text-sm font-semibold tracking-wider text-zinc-900 dark:text-zinc-100">
-          <span class="relative flex h-2.5 w-2.5">
-            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-75"></span>
-            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-sky-500"></span>
-          </span>
-          <span class="group-hover:text-sky-500 transition-colors">VIEWPORT</span>
+  <div class="bg-atmosphere" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="bg-grid"></span>
+  </div>
+
+  <!-- ══════════════════ HEADER ══════════════════ -->
+  <header class="site-header" id="site-header">
+    <div class="nav-shell">
+      <a href="#top" class="brand" aria-label="ViewPort — back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">ViewPort<small>frontend lab</small></span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+        <a href="#projects" class="nav-link" data-nav="projects">Build queue</a>
+        <a href="#pipeline" class="nav-link" data-nav="pipeline">Pipeline</a>
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="palette-trigger" id="palette-open" aria-label="Quick jump — search sections and projects" title="Quick jump (Ctrl K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="palette-trigger-label">Quick jump</span>
+          <kbd id="palette-shortcut">Ctrl K</kbd>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light mode" title="Toggle theme">
+          <svg class="theme-icon icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="theme-icon icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <a href="index.html" class="portfolio-btn" aria-label="Open the main portfolio">
+          Portfolio
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
 
-        <!-- Desktop Center Nav Links -->
-        <nav class="hidden md:flex items-center gap-1 rounded-xl bg-zinc-100/80 dark:bg-zinc-900/80 p-1 border border-zinc-200/60 dark:border-zinc-800/80 text-xs font-medium">
-          <a href="#projects" data-nav="projects" class="nav-link rounded-lg px-3.5 py-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 transition-all">
-            Projects
-          </a>
-          <a href="#about" data-nav="about" class="nav-link rounded-lg px-3.5 py-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 transition-all">
-            About
-          </a>
-          <a href="#contact" data-nav="contact" class="nav-link rounded-lg px-3.5 py-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 transition-all">
-            Contact
-          </a>
-        </nav>
-
-        <!-- Right Controls: Telemetry, Theme Toggle & Mobile Drawer Button -->
-        <div class="flex items-center gap-2">
-          <div class="hidden items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900/90 px-3 py-1.5 font-mono text-xs text-zinc-600 dark:text-zinc-400">
-            <span class="text-sky-500">▣</span>
-            <span id="viewport-size">1440 × 900px</span>
-          </div>
-
-          <!-- Sun / Moon Theme Toggle -->
-          <button
-            id="theme-toggle"
-            type="button"
-            aria-label="Toggle Light and Dark Mode"
-            class="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-sky-500/60 hover:text-sky-500 transition-all"
-          >
-            <svg id="icon-sun" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
-            </svg>
-            <svg id="icon-moon" class="hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
-            </svg>
-          </button>
-
-          <!-- Mobile Menu Toggle -->
-          <button
-            id="mobile-menu-btn"
-            type="button"
-            aria-label="Open Navigation Menu"
-            class="flex md:hidden h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-sky-500/60 hover:text-sky-500 transition-all"
-          >
-            <svg id="menu-icon-open" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-            <svg id="menu-icon-close" class="hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-            </svg>
-          </button>
-        </div>
+        <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="menu-open-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="menu-close-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
       </div>
+    </div>
 
-      <!-- Mobile Dropdown Drawer -->
-      <div id="mobile-drawer" class="hidden md:hidden mt-3 pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-col gap-1 font-mono text-xs">
-        <a href="#projects" data-nav="projects" class="mobile-nav-link nav-link rounded-lg px-3 py-2 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900">01 // Projects</a>
-        <a href="#about" data-nav="about" class="mobile-nav-link nav-link rounded-lg px-3 py-2 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900">02 // About</a>
-        <a href="#contact" data-nav="contact" class="mobile-nav-link nav-link rounded-lg px-3 py-2 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900">03 // Contact</a>
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <nav aria-label="Mobile">
+        <a href="#projects" class="mobile-link" data-nav="projects"><span class="mono">01</span> Build queue</a>
+        <a href="#pipeline" class="mobile-link" data-nav="pipeline"><span class="mono">02</span> Shipping pipeline</a>
+        <a href="#about" class="mobile-link" data-nav="about"><span class="mono">03</span> About the lab</a>
+        <a href="#contact" class="mobile-link" data-nav="contact"><span class="mono">04</span> Contact</a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <button type="button" class="btn btn-ghost btn-sm" id="palette-open-mobile">Quick jump <kbd>/</kbd></button>
+        <a href="index.html" class="btn btn-primary btn-sm">Main portfolio ↗</a>
       </div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-5xl px-6">
+  <main id="main">
 
-    <!-- Hero Section with HUD Viewfinder Brackets -->
-    <section class="relative py-20 sm:py-28 border-b border-zinc-200 dark:border-zinc-800/70">
-      <div class="viewport-grid pointer-events-none absolute inset-0 -z-10 opacity-40 dark:opacity-30"></div>
+    <!-- ══════════════════ HERO ══════════════════ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-row reveal">
+            <span class="eyebrow"><i class="eyebrow-dot"></i> ViewPort // Frontend Lab</span>
+            <span class="open-pill"><i class="pulse-dot" aria-hidden="true"></i> Open for collaborations</span>
+          </div>
 
-      <div class="hud-frame grid items-center gap-10 p-6 sm:p-10 lg:grid-cols-5">
-        <span class="hud-corner hud-tl"></span>
-        <span class="hud-corner hud-tr"></span>
-        <span class="hud-corner hud-bl"></span>
-        <span class="hud-corner hud-br"></span>
-        <div class="lg:col-span-3">
+          <h1 class="hero-title reveal" id="hero-title" style="--reveal-delay: 60ms">
+            Where rough ideas <em class="serif-accent">earn</em> their ship date.
+          </h1>
 
-        
+          <p class="hero-lead reveal" style="--reveal-delay: 130ms">
+            ViewPort is the digital workspace of <strong>Chinonso Abazuonu (Aces)</strong> — a public workbench where real product concepts are designed, built, tracked and shipped in the open. Right now, ten builds are taking shape below.
+          </p>
 
-        <h1 class="reveal-item max-w-3xl text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl leading-[1.1]" style="--stagger-delay: 80ms;">
-          Building fast, interactive web experiences with React.
-        </h1>
+          <div class="hero-cta reveal" style="--reveal-delay: 200ms">
+            <a href="#projects" class="btn btn-primary">
+              Explore the build queue
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </a>
+            <a href="#pipeline" class="btn btn-ghost">
+              How shipping works
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
 
-        <p class="reveal-item mt-6 max-w-2xl text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed" style="--stagger-delay: 160ms;">
-          Welcome to <span class="text-zinc-900 dark:text-zinc-200 font-medium">Viewport</span> — the frontend lab of Aces. Exploring component architecture, clean UI, and responsive design through hands-on builds.
-        </p>
-
-        <div class="reveal-item mt-10 flex flex-wrap items-center gap-4" style="--stagger-delay: 240ms;">
-          <a href="#projects" class="rounded-xl bg-zinc-900 dark:bg-zinc-100 px-5 py-2.5 text-sm font-semibold text-white dark:text-zinc-950 hover:bg-sky-500 dark:hover:bg-sky-400 dark:hover:text-zinc-950 transition-colors">
-            Explore Projects
-          </a>
-          <a href="#contact" class="rounded-xl border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#121215] px-5 py-2.5 text-sm font-medium text-zinc-800 dark:text-zinc-200 hover:border-sky-500 transition-colors">
-            Contact me
-          </a>
+          <dl class="hero-stats reveal" style="--reveal-delay: 270ms">
+            <div>
+              <dt>In the lab</dt>
+              <dd><span id="stat-lab-count">10</span> builds</dd>
+            </div>
+            <div>
+              <dt>Shipped this week</dt>
+              <dd><span id="stat-shipped-count">0</span> live</dd>
+            </div>
+            <div>
+              <dt>Graduation window</dt>
+              <dd><span id="stat-window-days">7</span> days</dd>
+            </div>
+          </dl>
         </div>
-        </div>
 
-        <div class="lg:col-span-2 min-w-0">
-          <div id="demo" class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-3 shadow-xl">
-            <div class="tiles">
-              <div class="h-20 rounded-lg bg-sky-500"></div>
-              <div class="h-20 rounded-lg bg-sky-500/50"></div>
-              <div class="h-20 rounded-lg bg-sky-500/25"></div>
+        <div class="hero-visual reveal" style="--reveal-delay: 150ms">
+          <div class="console-glow" aria-hidden="true"></div>
+          <div class="console hud-frame">
+            <span class="hud-corner hud-tl" aria-hidden="true"></span>
+            <span class="hud-corner hud-tr" aria-hidden="true"></span>
+            <span class="hud-corner hud-bl" aria-hidden="true"></span>
+            <span class="hud-corner hud-br" aria-hidden="true"></span>
+
+            <div class="console-bar">
+              <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="console-path">viewport://lab/queue</span>
+              <span class="console-live"><i aria-hidden="true"></i> LIVE</span>
+            </div>
+
+            <div class="console-body">
+              <div class="console-head">
+                <div>
+                  <span class="mono-label">Active build queue</span>
+                  <h2>Lab pulse</h2>
+                </div>
+                <span class="console-week">WEEK <b id="console-week">W01</b></span>
+              </div>
+
+              <div class="queue-list" id="hero-queue" aria-label="Current builds in the lab"></div>
+
+              <div class="console-foot">
+                <span>◎ <span id="viewport-size">1440 × 900px</span></span>
+                <span>ACES / VIEWPORT</span>
+              </div>
             </div>
           </div>
-          <label class="mt-4 block text-center text-sm text-zinc-500">Slide to resize this layout
-            <input type="range" min="50" max="100" value="100" class="mt-2 w-full accent-sky-500" oninput="document.getElementById('demo').style.width=this.value+'%'">
+
+          <div class="floating-chip chip-a" aria-hidden="true"><span class="chip-dot"></span> Still in development</div>
+          <div class="floating-chip chip-b" aria-hidden="true"><span class="chip-spark">✦</span> next stop: ship day</div>
+        </div>
+      </div>
+
+      <div class="stack-marquee reveal" aria-hidden="true">
+        <div class="marquee-track">
+          <span>React</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Interface design</span><i>✦</i><span>Motion</span><i>✦</i><span>Accessibility</span><i>✦</i><span>Performance</span><i>✦</i><span>Ship in public</span><i>✦</i>
+          <span>React</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Interface design</span><i>✦</i><span>Motion</span><i>✦</i><span>Accessibility</span><i>✦</i><span>Performance</span><i>✦</i><span>Ship in public</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ PROJECTS ══════════════════ -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">01 — The build queue</span>
+          <h2 class="section-title" id="projects-title">Real products, <em class="serif-accent">in the making.</em></h2>
+          <p class="section-lead">
+            Ten product ideas with real briefs, real interface work and a real shipping date ahead of them. Every build in this queue is <strong>still in development</strong> — open any card for the full case study.
+          </p>
+        </div>
+        <div class="queue-summary" aria-hidden="true">
+          <span class="pulse-dot"></span>
+          <span id="queue-summary">10 builds in the lab</span>
+        </div>
+      </div>
+
+      <div class="project-controls reveal">
+        <div class="control-row">
+          <div class="status-tabs" id="status-tabs" role="group" aria-label="Filter projects by shipping status">
+            <button type="button" class="status-tab is-active" data-status="all" aria-pressed="true">All <span class="tab-count" id="count-all">10</span></button>
+            <button type="button" class="status-tab" data-status="development" aria-pressed="false">In development <span class="tab-count" id="count-dev">10</span></button>
+            <button type="button" class="status-tab" data-status="recent" aria-pressed="false">Recently shipped <span class="tab-count" id="count-recent">0</span></button>
+          </div>
+
+          <label class="search-box" for="project-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="sr-only">Search projects</span>
+            <input id="project-search" type="search" placeholder="Search builds, stacks, categories…" autocomplete="off" spellcheck="false" />
+            <kbd>/</kbd>
           </label>
         </div>
+
+        <div class="filter-row">
+          <div class="filter-pills" id="filter-bar" role="group" aria-label="Filter projects by category"></div>
+          <button type="button" class="clear-btn" id="clear-filters" hidden>Reset filters ×</button>
+        </div>
+      </div>
+
+      <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
+
+      <div class="projects-grid" id="projects-grid"></div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path d="m9.5 9.5 5 5M14.5 9.5l-5 5"/></svg>
+        </div>
+        <h3 id="empty-title">No builds match those filters.</h3>
+        <p id="empty-copy">Try a different search or reset the filters to see the whole queue.</p>
+        <button type="button" class="btn btn-ghost btn-sm" id="empty-reset">Reset filters</button>
+      </div>
+
+      <div class="graduated-panel" id="graduated" hidden>
+        <div class="graduated-copy">
+          <span class="eyebrow">Shipped over 7 days ago</span>
+          <h3>Graduated to Selected Work.</h3>
+          <p>These builds have finished their week in the lab. They now live in the main portfolio — still linked to their GitHub home.</p>
+        </div>
+        <div class="graduated-list" id="graduated-list"></div>
       </div>
     </section>
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 border-b border-zinc-200 dark:border-zinc-800/70">
-      <div class="reveal-item flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10" style="--stagger-delay: 0ms;">
+
+    <!-- ══════════════════ PIPELINE ══════════════════ -->
+    <section class="section" id="pipeline" aria-labelledby="pipeline-title">
+      <div class="section-head reveal">
         <div>
-          <p class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400">Selected Builds</p>
-          <h2 class="mt-1 text-2xl font-bold text-zinc-900 dark:text-zinc-100 sm:text-3xl">Side Projects &amp; Experiments</h2>
-        </div>
-
-        <div id="filter-bar" class="flex flex-wrap gap-2 font-mono text-xs">
-          <button data-filter="all" class="filter-btn active rounded-lg border border-sky-500/50 bg-sky-500/10 px-3.5 py-1.5 text-sky-600 dark:text-sky-400">
-            All
-          </button>
-          <button data-filter="react" class="filter-btn rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] px-3.5 py-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200">
-            React
-          </button>
-          <button data-filter="ui" class="filter-btn rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] px-3.5 py-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200">
-            UI Systems
-          </button>
+          <span class="eyebrow">02 — The shipping pipeline</span>
+          <h2 class="section-title" id="pipeline-title">From first sketch to <em class="serif-accent">shipped,</em> in public.</h2>
+          <p class="section-lead">Every build in ViewPort moves through the same simple pipeline — so visitors always know what is live, what is close and what has graduated to the portfolio.</p>
         </div>
       </div>
 
-      <div id="projects-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <div class="pipeline-grid">
+        <article class="pipeline-card wash-card reveal" style="--accent-rgb: 255 184 77; --reveal-delay: 40ms">
+          <div class="pipeline-top">
+            <span class="pipeline-index">01</span>
+            <span class="pipeline-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.2L5.2 18a2 2 0 0 0 1.8 3h10a2 2 0 0 0 1.8-3L14 9.2V3"/><path d="M7.5 15h9"/></svg>
+            </span>
+          </div>
+          <h3>In development</h3>
+          <p>Concept, art direction, interface design and prototype. Every card in the queue carries a clear <strong>“Still in development”</strong> note, a build stage and a progress read-out.</p>
+          <span class="pipeline-tag">Where every build starts</span>
+        </article>
+
+        <article class="pipeline-card wash-card reveal" style="--accent-rgb: 46 230 166; --reveal-delay: 120ms">
+          <div class="pipeline-top">
+            <span class="pipeline-index">02</span>
+            <span class="pipeline-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>
+            </span>
+          </div>
+          <h3>Shipped to GitHub</h3>
+          <p>The moment a build is finished, its status flips to shipped in the shared project file. The card swaps its development note for a clickable <strong>“Shipped to my GitHub repository”</strong> link and starts a live timer.</p>
+          <div class="pipeline-timer" aria-hidden="true">
+            <span>now</span><i>→</i><span>1 minute ago</span><i>→</i><span>6 days ago</span>
+          </div>
+        </article>
+
+        <article class="pipeline-card wash-card reveal" style="--accent-rgb: 76 201 255; --reveal-delay: 200ms">
+          <div class="pipeline-top">
+            <span class="pipeline-index">03</span>
+            <span class="pipeline-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5-9 5.5-9-5.5Z"/><path d="M6.5 12v5L12 20l5.5-3v-5"/><path d="M21 9.5v5"/></svg>
+            </span>
+          </div>
+          <h3>Graduates after 7 days</h3>
+          <p>One week after shipping, the build leaves the lab queue automatically and joins the finished <strong>Selected Work</strong> grid on the main portfolio — with its GitHub link and case study intact.</p>
+          <a href="index.html#work" class="inline-link">See Selected Work <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+
+      <div class="pipeline-note reveal">
+        <div class="pipeline-note-copy">
+          <span class="pipeline-note-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+          </span>
+          <p><strong>Nothing gets lost in the lab.</strong> Newly shipped builds stay here for seven days, then move themselves to the portfolio. The countdown updates live — no redeploy needed.</p>
+        </div>
+        <a href="index.html#work" class="btn btn-ghost btn-sm">Open portfolio work <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-20 border-b border-zinc-200 dark:border-zinc-800/70">
-      <div class="grid gap-10 md:grid-cols-5">
-        <div class="reveal-item md:col-span-3 space-y-4" style="--stagger-delay: 0ms;">
-          <p class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400">About</p>
-          <h2 class="text-2xl font-bold text-zinc-900 dark:text-zinc-100 sm:text-3xl">Precision inside the browser frame.</h2>
-          <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            I’m <span class="text-zinc-900 dark:text-zinc-100 font-medium">Aces</span>, a frontend developer focused on turning ideas into clean, resilient React applications.
-          </p>
-          <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Right now, <span class="text-zinc-900 dark:text-zinc-100 font-medium">Viewport</span> serves as my digital workshop for side projects, UI experiments, and solving real-world interface problems. Every build here is a chance to push component design, accessibility, and browser performance a little further.
-          </p>
-        </div>
+    <!-- ══════════════════ ABOUT ══════════════════ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="about-grid">
+        <figure class="portrait-card wash-card reveal" style="--accent-rgb: 76 201 255">
+          <span class="hud-corner hud-tl" aria-hidden="true"></span>
+          <span class="hud-corner hud-tr" aria-hidden="true"></span>
+          <span class="hud-corner hud-bl" aria-hidden="true"></span>
+          <span class="hud-corner hud-br" aria-hidden="true"></span>
 
-        <div class="reveal-item spotlight-card md:col-span-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-6 shadow-sm" style="--stagger-delay: 120ms;">
-          <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-4">Core Stack</h3>
-          <ul class="space-y-3 font-mono text-sm text-zinc-800 dark:text-zinc-200">
-            <li class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800/80 pb-2">
-              <span>React / Next.js</span>
-              <span class="text-xs text-sky-600 dark:text-sky-400">Primary</span>
-            </li>
-            <li class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800/80 pb-2">
-              <span>TypeScript</span>
-              <span class="text-xs text-zinc-400 dark:text-zinc-500">Typed UI</span>
-            </li>
-            <li class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800/80 pb-2">
-              <span>Tailwind CSS</span>
-              <span class="text-xs text-zinc-400 dark:text-zinc-500">Styling</span>
-            </li>
-            <li class="flex items-center justify-between">
-              <span>Web APIs &amp; Motion</span>
-              <span class="text-xs text-zinc-400 dark:text-zinc-500">Interactive</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Dashboard -->
-    <section id="contact" class="py-20">
-      <div class="reveal-item mb-10" style="--stagger-delay: 0ms;">
-        <p class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400">Get in touch</p>
-        <h2 class="mt-1 text-2xl font-bold text-zinc-900 dark:text-zinc-100 sm:text-3xl">Contact me</h2>
-      </div>
-
-      <div class="grid gap-6 lg:grid-cols-5">
-        <!-- Left Telemetry & Quick Copy Panel -->
-        <div class="reveal-item spotlight-card lg:col-span-2 flex flex-col justify-between gap-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-6 shadow-sm" style="--stagger-delay: 80ms;">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 px-4 py-3">
-              <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">System Status</span>
-              <span class="flex items-center gap-2 font-mono text-xs font-medium text-emerald-600 dark:text-emerald-400">
-                <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-                Online &amp; Building
-              </span>
+          <div class="portrait-frame">
+            <img id="lab-photo" src="assets/images/portrait.jpg" alt="Portrait of Chinonso Abazuonu, frontend engineer and creator of ViewPort" width="800" height="1000" decoding="async" />
+            <div class="portrait-fallback" id="lab-photo-fallback" hidden>
+              <span class="portrait-monogram" aria-hidden="true">CA</span>
+              <strong>Photo space ready</strong>
+              <code>assets/images/portrait.jpg</code>
             </div>
-
-            <div class="grid grid-cols-2 gap-3 font-mono text-xs">
-              <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 p-3">
-                <p class="text-zinc-500 dark:text-zinc-400">Local Time</p>
-                <p id="local-clock" class="mt-1 text-sm font-semibold text-zinc-900 dark:text-zinc-100">--:--:--</p>
-              </div>
-              <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 p-3">
-                <p class="text-zinc-500 dark:text-zinc-400">Response Avg</p>
-                <p class="mt-1 text-sm font-semibold text-zinc-900 dark:text-zinc-100">&lt; 24 hrs</p>
-              </div>
-            </div>
-
-            <div class="space-y-2.5 pt-2">
-              <p class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Direct Channels</p>
-
-              <div class="flex items-center justify-between rounded-xl border border-zinc-200 dark:border-zinc-800 px-3.5 py-2.5">
-                <div class="truncate pr-2">
-                  <p class="font-mono text-[11px] text-zinc-400">EMAIL</p>
-                  <p class="truncate font-mono text-xs text-zinc-800 dark:text-zinc-200">hello@acesviewport.dev</p>
-                </div>
-                <button type="button" data-copy="hello@acesviewport.dev" class="copy-btn shrink-0 rounded-lg border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-mono text-xs text-zinc-600 dark:text-zinc-300 hover:border-sky-500 transition-colors">
-                  Copy
-                </button>
-              </div>
-
-              <div class="flex items-center justify-between rounded-xl border border-zinc-200 dark:border-zinc-800 px-3.5 py-2.5">
-                <div class="truncate pr-2">
-                  <p class="font-mono text-[11px] text-zinc-400">HANDLE</p>
-                  <p class="truncate font-mono text-xs text-zinc-800 dark:text-zinc-200">@acesviewport</p>
-                </div>
-                <button type="button" data-copy="@acesviewport" class="copy-btn shrink-0 rounded-lg border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 font-mono text-xs text-zinc-600 dark:text-zinc-300 hover:border-sky-500 transition-colors">
-                  Copy
-                </button>
-              </div>
-            </div>
+            <div class="portrait-scan" aria-hidden="true"></div>
           </div>
 
-          <div class="flex items-center gap-3 pt-2 border-t border-zinc-200 dark:border-zinc-800 font-mono text-xs">
-            <a href="https://github.com" target="_blank" rel="noreferrer" class="flex-1 rounded-xl border border-zinc-200 dark:border-zinc-800 py-2.5 text-center text-zinc-700 dark:text-zinc-300 hover:border-sky-500 hover:text-sky-500 transition-colors">
-              GitHub ↗
-            </a>
-            <a href="https://x.com" target="_blank" rel="noreferrer" class="flex-1 rounded-xl border border-zinc-200 dark:border-zinc-800 py-2.5 text-center text-zinc-700 dark:text-zinc-300 hover:border-sky-500 hover:text-sky-500 transition-colors">
-              X / Twitter ↗
+          <figcaption class="portrait-meta">
+            <div>
+              <span class="mono-label">Lab lead</span>
+              <strong>Chinonso Abazuonu</strong>
+              <small>Frontend Engineer · Anambra, Nigeria</small>
+            </div>
+            <a href="index.html" class="mini-link" aria-label="Open Chinonso's main portfolio">Portfolio <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+
+        <div class="about-copy reveal" style="--reveal-delay: 100ms">
+          <span class="eyebrow">03 — About the lab</span>
+          <h2 class="section-title" id="about-title">A workshop for the work <em class="serif-accent">before</em> the launch.</h2>
+          <p>
+            I’m <strong>Chinonso Abazuonu</strong> — a frontend engineer from Anambra State, Nigeria, known around these parts as <strong>Aces</strong>. ViewPort is where I take ideas apart in public: product concepts, interface systems and motion studies that are not ready for the main stage yet, but are very much real.
+          </p>
+          <p>
+            Every project here has a proper brief, a visual direction and a build plan. When one is finished, it ships to my public GitHub repository, stays in the limelight for seven days, then graduates to <a href="index.html#work" class="inline-link">Selected Work on my portfolio <span aria-hidden="true">↗</span></a>.
+          </p>
+
+          <dl class="about-facts">
+            <div>
+              <dt class="mono-label">Currently</dt>
+              <dd><span id="about-build-count">10</span> builds in development</dd>
+            </div>
+            <div>
+              <dt class="mono-label">Focus</dt>
+              <dd>Product UI · Motion · Accessibility</dd>
+            </div>
+            <div>
+              <dt class="mono-label">Rhythm</dt>
+              <dd>Build → ship → 7 days → graduate</dd>
+            </div>
+          </dl>
+
+          <div class="about-actions">
+            <a href="index.html#work" class="btn btn-ghost btn-sm">See shipped work <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/abazuonuemmanuel65-del" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0-1-.3-3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+              GitHub profile <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Right Interactive Message Composer -->
-        <div class="reveal-item spotlight-card lg:col-span-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-6 shadow-sm space-y-5" style="--stagger-delay: 160ms;">
-          <div class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-4">
+    <!-- ══════════════════ CONTACT ══════════════════ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-shell reveal">
+        <div class="contact-info">
+          <span class="eyebrow">04 — Get in touch</span>
+          <h2 class="section-title" id="contact-title">Have a build in mind? <em class="serif-accent">Let’s talk.</em></h2>
+          <p class="section-lead">Whether it’s a product idea, feedback on a build in the queue, or a frontend role — my inbox is open.</p>
+
+          <div class="contact-email-card">
             <div>
-              <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">Send a message</h3>
-              <p class="text-xs text-zinc-500 dark:text-zinc-400">Got feedback on a build, a collab idea, or just want to connect?</p>
+              <span class="mono-label">Email</span>
+              <a href="mailto:chinonso@abazuonu.dev" id="contact-email-link">chinonso@abazuonu.dev</a>
+            </div>
+            <button type="button" class="copy-btn" id="copy-email" data-copy="chinonso@abazuonu.dev" aria-label="Copy email address">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+
+          <div class="contact-meta">
+            <div class="contact-meta-row"><span class="pulse-dot" aria-hidden="true"></span> Replies within 24–48 hours</div>
+            <div class="contact-meta-row"><span class="mono-label">Local time</span> <span id="local-clock">--:--</span> WAT</div>
+          </div>
+
+          <div class="contact-links">
+            <a href="https://github.com/abazuonuemmanuel65-del" target="_blank" rel="noopener noreferrer" class="contact-link">
+              <span class="contact-link-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0-1-.3-3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg></span>
+              <span class="contact-link-copy"><strong>GitHub</strong><small>Code, experiments &amp; shipped builds</small></span>
+              <span class="contact-link-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="index.html" class="contact-link">
+              <span class="contact-link-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 4v5"/></svg></span>
+              <span class="contact-link-copy"><strong>Main portfolio</strong><small>Shipped work, case studies &amp; full profile</small></span>
+              <span class="contact-link-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/abazuonuemmanuel65-del/abazuonuemmanuel65-del.github.io" target="_blank" rel="noopener noreferrer" class="contact-link">
+              <span class="contact-link-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></span>
+              <span class="contact-link-copy"><strong>Shipped projects</strong><small>Where finished builds land on GitHub</small></span>
+              <span class="contact-link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-head">
+            <div>
+              <h3>Send a message</h3>
+              <p>Opens your email app with everything filled in.</p>
+            </div>
+            <span class="form-badge">~ 1 min</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sender-name">Name / handle</label>
+              <input id="sender-name" name="name" type="text" placeholder="Alex / @alexdev" autocomplete="name" aria-describedby="name-error" required />
+              <span class="field-error" id="name-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="sender-email">Email address</label>
+              <input id="sender-email" name="email" type="email" placeholder="alex@example.com" autocomplete="email" aria-describedby="email-error" required />
+              <span class="field-error" id="email-error"></span>
             </div>
           </div>
 
-          <div class="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label for="sender-name" class="block font-mono text-xs text-zinc-600 dark:text-zinc-400 mb-1.5">Name / Handle</label>
-              <input id="sender-name" type="text" placeholder="Alex / @alexdev" class="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/90 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:border-sky-500 focus:outline-none" />
+          <div class="form-group">
+            <span class="form-label" id="topic-label">Topic</span>
+            <div class="topic-pills" id="topic-pills" role="group" aria-labelledby="topic-label">
+              <button type="button" class="topic-pill is-active" data-topic="Project collaboration" aria-pressed="true">Project collaboration</button>
+              <button type="button" class="topic-pill" data-topic="Feedback on a build" aria-pressed="false">Feedback on a build</button>
+              <button type="button" class="topic-pill" data-topic="Frontend role" aria-pressed="false">Frontend role</button>
+              <button type="button" class="topic-pill" data-topic="Just saying hi" aria-pressed="false">Just saying hi</button>
             </div>
-            <div>
-              
-              <label for="sender-email" class="block font-mono text-xs text-zinc-600 dark:text-zinc-400 mb-1.5">Email Address</label>
-              <input id="sender-email" type="email" placeholder="alex@example.com" class="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/90 px-3.5 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:border-sky-500 focus:outline-none" />
-            </div>
-            </div>
-            
-            <div>
-              <label class="block font-mono text-xs text-zinc-600 dark:text-zinc-400 mb-1.5">Topic</label>
-              <div class="flex flex-wrap gap-2 font-mono text-xs">
-                <button type="button" data-topic="Side Project Collab" class="topic-pill active rounded-lg border border-sky-500/50 bg-sky-500/10 px-3 py-1.5 text-sky-600 dark:text-sky-400">
-                  Side Project Collab
-                </button>
-                <button type="button" data-topic="Feedback / Bug" class="topic-pill rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-3 py-1.5 text-zinc-600 dark:text-zinc-400">
-                  Feedback / Bug
-                </button>
-                <button type="button" data-topic="Just Saying Hi" class="topic-pill rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-3 py-1.5 text-zinc-600 dark:text-zinc-400">
-                  Just Saying Hi
-                </button>
-              </div>
-            </div>
-            
-            <div>
-              <label for="sender-message" class="block font-mono text-xs text-zinc-600 dark:text-zinc-400 mb-1.5">Message</label>
-              <textarea id="sender-message" rows="4" placeholder="Tell me what you're building or share thoughts..." class="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/90 px-3.5 py-3 text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:border-sky-500 focus:outline-none"></textarea>
-            </div>
-            
-            <div class="flex items-center justify-between pt-1">
-              <span id="form-feedback" class="font-mono text-xs text-emerald-600 dark:text-emerald-400 opacity-0 transition-opacity">
-                ✓ Opening your email app…
-              </span>
-              <button id="dispatch-btn" type="button" class="rounded-xl bg-sky-500 px-5 py-2.5 font-mono text-xs font-semibold text-zinc-950 hover:bg-sky-400 transition-colors">
-                Send message
-              </button>
-            </div>
-            </div>
-            </div>
-            </section>
-            
-            </main>
-            
-            <footer class="border-t border-zinc-200 dark:border-zinc-800/80 py-10">
-              <div class="mx-auto flex max-w-5xl flex-col sm:flex-row items-center justify-between gap-4 px-6 font-mono text-xs text-zinc-500 dark:text-zinc-400">
-                <p>ACES // VIEWPORT</p>
-                <p>Built with React-ready architecture &amp; clean UI craft.</p>
-              </div>
-            </footer>
-            
-            <script src="Vp4.js"></script>
-   </body>
- </html>
+          </div>
+
+          <div class="form-group">
+            <label for="sender-message">Message</label>
+            <textarea id="sender-message" name="message" rows="5" placeholder="Tell me what you’re building, which project caught your eye, or share some feedback…" aria-describedby="message-error" required></textarea>
+            <span class="field-error" id="message-error"></span>
+          </div>
+
+          <div class="form-foot">
+            <button type="submit" class="btn btn-primary" id="dispatch-btn">
+              Send message
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg>
+            </button>
+            <span class="form-note">No data is stored on this site.</span>
+          </div>
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════════════ FOOTER ══════════════════ -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="brand" aria-label="ViewPort — back to top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-text">ViewPort<small>frontend lab</small></span>
+        </a>
+        <p>The frontend lab and digital workspace of Chinonso Abazuonu (Aces) — where product ideas are built in public, shipped to GitHub and graduated to the portfolio.</p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <span class="mono-label">This lab</span>
+          <a href="#projects">Build queue</a>
+          <a href="#pipeline">Shipping pipeline</a>
+          <a href="#about">About the lab</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <span class="mono-label">Elsewhere</span>
+          <a href="index.html#work">Selected Work <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/abazuonuemmanuel65-del" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/abazuonuemmanuel65-del/abazuonuemmanuel65-del.github.io" target="_blank" rel="noopener noreferrer">Shipped repo <span aria-hidden="true">↗</span></a>
+          <a href="mailto:chinonso@abazuonu.dev">Email <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2027</span> Chinonso Abazuonu · ViewPort</span>
+      <span>Hand-built with vanilla HTML, CSS &amp; JavaScript in Anambra, Nigeria.</span>
+      <button type="button" class="footer-top-btn" id="footer-top-btn">Back to top <span aria-hidden="true">↑</span></button>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <!-- ══════════════════ CASE STUDY MODAL ══════════════════ -->
+  <div class="modal" id="case-modal" data-open="false" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <div class="modal-preview" id="modal-preview"></div>
+
+      <div class="modal-panel">
+        <div class="modal-topbar">
+          <span class="modal-kicker">Case study · <span id="modal-category">Project</span></span>
+          <div class="modal-top-actions">
+            <span class="modal-position" id="modal-position">01 / 10</span>
+            <button type="button" class="icon-btn" id="modal-close" aria-label="Close case study">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-scroll" id="modal-scroll" tabindex="-1">
+          <div class="modal-status" id="modal-status"></div>
+          <h2 class="modal-title" id="modal-title"></h2>
+          <p class="modal-summary" id="modal-summary"></p>
+          <div class="modal-tags" id="modal-tags"></div>
+          <div class="modal-actions" id="modal-actions"></div>
+
+          <dl class="modal-meta" id="modal-meta"></dl>
+
+          <div class="modal-section">
+            <span class="modal-label">The challenge</span>
+            <p id="modal-challenge"></p>
+          </div>
+
+          <div class="modal-section">
+            <span class="modal-label">How it’s being built</span>
+            <ol class="modal-approach" id="modal-approach"></ol>
+          </div>
+
+          <div class="modal-section modal-section-quote">
+            <span class="modal-label">What ships</span>
+            <p id="modal-outcome"></p>
+          </div>
+
+          <div class="modal-section">
+            <span class="modal-label">Build progress</span>
+            <div class="modal-progress" id="modal-progress"></div>
+          </div>
+
+          <div class="modal-section">
+            <span class="modal-label">Roadmap</span>
+            <ul class="roadmap-list" id="modal-roadmap"></ul>
+          </div>
+
+          <div class="modal-highlights" id="modal-highlights"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="modal-nav-btn" id="modal-prev">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            Previous
+          </button>
+          <span class="modal-foot-hint">← → browse · Esc close</span>
+          <button type="button" class="modal-nav-btn" id="modal-next">
+            Next
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ QUICK JUMP PALETTE ══════════════════ -->
+  <div class="palette-layer" id="palette" data-open="false" aria-hidden="true">
+    <div class="palette-backdrop" data-close-palette></div>
+    <div class="palette-dialog" role="dialog" aria-modal="true" aria-label="Quick jump">
+      <div class="palette-search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" id="palette-input" placeholder="Jump to a section, project or action…" autocomplete="off" spellcheck="false" aria-controls="palette-results" aria-expanded="true" role="combobox" aria-autocomplete="list" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="palette-results" id="palette-results" role="listbox" aria-label="Quick jump results"></div>
+      <div class="palette-footer" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> open</span>
+        <span><kbd>esc</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript-note">
+      ViewPort needs JavaScript to load the project queue. You can still visit the
+      <a href="index.html">main portfolio</a> or the
+      <a href="https://github.com/abazuonuemmanuel65-del">GitHub profile</a>.
+    </div>
+  </noscript>
+
+  <script src="projects-data.js"></script>
+  <script src="Vp4.js"></script>
+</body>
+</html>
