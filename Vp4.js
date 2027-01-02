@@ -372,12 +372,13 @@
   }
 
   function previewFrame(p) {
+    const shipped = VP.isShipped(p);
     return `
       <div class="browser">
         <div class="browser-bar">
           <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="browser-url">${esc(p.urlLabel || 'viewport://new-build')}</span>
-          <span class="browser-tag">concept</span>
+          <span class="browser-tag${shipped ? ' is-shipped' : ''}">${shipped ? 'shipped' : 'concept'}</span>
         </div>
         <div class="browser-view">${renderMock(p)}</div>
       </div>`;
@@ -528,7 +529,9 @@
     queue.innerHTML = lab.slice(0, 4).map((p, i) => {
       const shipped = VP.isShipped(p);
       const pct = shipped ? 100 : clampPct(p.progress);
-      const stage = shipped ? `Shipped ${VP.timeAgo(p.shippedAt)}` : (p.stage || 'In progress');
+      const stage = shipped
+        ? `Shipped <span data-shipped-ago="${esc(p.slug)}">${esc(VP.timeAgo(p.shippedAt))}</span>`
+        : esc(p.stage || 'In progress');
       return `
         <div class="queue-row" style="--accent-rgb: ${rgb(p.accent)}">
           <span class="queue-num">${pad2(i + 1)}</span>
@@ -536,7 +539,7 @@
             <div class="queue-line"><strong>${esc(p.title)}</strong><span>${esc(p.categoryLabel || p.category)}</span></div>
             <div class="queue-bar"><i style="width:${pct}%"></i></div>
           </div>
-          <div class="queue-side"><span class="queue-stage">${esc(stage)}</span><b>${pct}%</b></div>
+          <div class="queue-side"><span class="queue-stage">${stage}</span><b>${pct}%</b></div>
         </div>`;
     }).join('');
   }
@@ -714,6 +717,7 @@
 
   /* ── Cursor-tracked light wash + gentle 3D tilt ─────────────────────── */
   function bindWashCard(card) {
+    if (card.dataset.washBound === '1') return;
     card.dataset.washBound = '1';
 
     const tilt = card.classList.contains('project-card') && !reduceMotion;
@@ -762,7 +766,7 @@
 
   /* ── Page inert / scroll lock helpers ───────────────────────────────── */
   function setInert(on) {
-    ['.site-header', '#main', '.site-footer', '#back-to-top'].forEach(sel => {
+    ['.skip-link', '.site-header', '#main', '.site-footer', '#back-to-top'].forEach(sel => {
       const el = $(sel);
       if (!el) return;
       if (on) el.setAttribute('inert', '');
@@ -1073,7 +1077,10 @@
     }
 
     if (persist) {
-      try { localStorage.setItem('viewport-theme', next); } catch (_) { /* storage blocked */ }
+      try {
+        localStorage.setItem('viewport-theme', next);
+        localStorage.setItem('theme', next);
+      } catch (_) { /* storage blocked */ }
     }
   }
 

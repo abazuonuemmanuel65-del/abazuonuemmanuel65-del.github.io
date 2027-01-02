@@ -134,10 +134,9 @@
 
       <!-- ─────────────────────────────────────────────────────────────
            📸 PHOTO SPACE
-           Drop your photo into  assets/images/  named  portrait.jpg
-           (also accepts portrait.jpeg, portrait.png or portrait.webp).
-           It loads automatically — the styled placeholder below simply
-           disappears once a photo is found. No code changes needed.
+           The photo lives at assets/images/Me.jpeg.jpg.
+           To swap it later, overwrite that file (or drop in portrait.jpg).
+           The styled placeholder below only shows if no photo loads.
            ───────────────────────────────────────────────────────────── -->
       <div class="hero-visual">
         <figure class="portrait-card spotlight" id="portrait" style="--spot-rgb: 200 243 50">
@@ -148,13 +147,13 @@
 
           <div class="portrait-frame">
             <img id="portrait-img" class="portrait-img" alt="Portrait of Chinonso Abazuonu"
-                 data-srcs="assets/images/Me.jpeg,assets/images/Me.jpeg,assets/images/Me.png,assets/images/Me.webp"
+                 data-srcs="assets/images/Me.jpeg.jpg,assets/images/Me.jpeg,assets/images/portrait.jpg"
                  decoding="async" hidden>
             <div class="portrait-placeholder" id="portrait-placeholder">
               <div class="portrait-monogram" aria-hidden="true">CA</div>
               <p class="portrait-status mono">Portrait coming soon</p>
               <p class="portrait-hint">Photo space reserved — check back shortly.</p>
-              <span class="portrait-path mono" aria-hidden="true">assets/images/Me.jpeg</span>
+              <span class="portrait-path mono" aria-hidden="true">assets/images/Me.jpeg.jpg</span>
               <span class="portrait-scan" aria-hidden="true"></span>
             </div>
           </div>
@@ -176,7 +175,7 @@
         <div>
           <span class="eyebrow mono">01 — Selected Work</span>
           <h2 id="work-title" class="section-title">Products built for real-world security.</h2>
-          <p class="section-subtitle">Two flagship builds, taken from first screen to shipped demo. Open any card for the full case study.</p>
+          <p class="section-subtitle">Flagship builds plus ViewPort graduates, taken from first screen to shipped demo. Open any card for the full case study.</p>
         </div>
         <div class="filter-wrap">
           <div id="project-filters" class="filter-pills" role="group" aria-label="Filter projects by category"></div>

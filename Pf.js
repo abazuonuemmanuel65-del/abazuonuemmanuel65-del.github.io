@@ -121,24 +121,26 @@
   ];
 
   /* ── ViewPort lab integration ───────────────────────────────────────── */
-  // When projects-data.js has loaded, merge graduated (shipped ≥7 days) projects
-  // into this page's PROJECTS array so they appear in the portfolio grid.
-  // Graduated projects keep their default shipped repo link unless links.repo is set.
+  // When projects-data.js has loaded, merge graduated (shipped ≥7 days) builds
+  // into this page's PROJECTS array so they slide into Selected Work. The grid
+  // is rendered later by init(), once every helper below is ready.
   if (window.VIEWPORT) {
     const graduated = window.VIEWPORT.getGraduatedProjects();
-    if (graduated.length) {
-      graduated.forEach(p => {
-        // Use default repo URL if the project doesn't have its own links.repo
-        if (!p.links || !p.links.repo) p.links = { repo: window.VIEWPORT.CONFIG.repoUrl };
-        // Mark as shipped so the modal shows the repo link
-        if (p.status !== 'shipped') p.status = 'shipped';
-        if (p.shippedAt === null) p.shippedAt = new Date().toISOString();
+    graduated.forEach(p => {
+      if (PROJECTS.some(existing => existing.slug === p.slug)) return;
+      PROJECTS.push({
+        ...p,
+        preview: 'auto',
+        links: {
+          ...(p.links || {}),
+          repo: (p.links && p.links.repo) || window.VIEWPORT.CONFIG.repoUrl
+        },
+        caseStudy: {
+          ...(p.caseStudy || {}),
+          timeline: (p.caseStudy && p.caseStudy.timeline) || p.year || ''
+        }
       });
-      // Re-render the project grid so graduated entries appear
-      if (typeof renderProjects === 'function') {
-        renderProjects();
-      }
-    }
+    });
   }
 
   /* ── Tiny helpers ───────────────────────────────────────────────────── */
